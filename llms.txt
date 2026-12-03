@@ -2,6 +2,8 @@
 
 > Nostr private keys are pasted into web apps, stored in browser extensions, and copied to the clipboard. Heartwood keeps them on dedicated hardware instead.
 
+Needs: A Linux host (such as a Pi) with a USB-tethered ESP32 or Ledger signer. Outbound internet to Nostr relays, no open ports. Keys stay on the device. No money.
+
 Heartwood is open-source Nostr signing built on nsec-tree. `heartwood-bridge` is a headless, keyless daemon that connects Nostr relays to a USB-tethered hardware signer -- an ESP32 running the [heartwood-esp32](https://github.com/forgesworn/heartwood-esp32) firmware, or a Ledger running the [heartwood-ledger](https://github.com/forgesworn/heartwood-ledger) app. The bridge holds no key material and never sees plaintext: NIP-44 decryption, NIP-46 request dispatch, per-client permissions, session/replay protection, and signing all happen on the device itself, inline over USB. The bridge is only the device's relay connection, and nothing more.
 
 It is aimed at Nostr power users who want hardware-backed key security without renting a VPS, and at app developers building multi-identity Nostr clients that need a signing backend which works on iOS, Android, and web equally, since NIP-46 is relay-mediated.
