@@ -82,6 +82,8 @@ jobs:
   publish-crates:
     name: Publish crates to crates.io
     runs-on: ubuntu-latest
+    # crates.io trusts only this workflow in this environment (set on the crate's settings page).
+    environment: crates-publish
     # Trusted publishing: crates.io swaps this job's OIDC token for a
     # short-lived publish token, revoked when the job ends. No stored secret.
     permissions:
