@@ -82,10 +82,19 @@ jobs:
   publish-crates:
     name: Publish crates to crates.io
     runs-on: ubuntu-latest
+    # Trusted publishing: crates.io swaps this job's OIDC token for a
+    # short-lived publish token, revoked when the job ends. No stored secret.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
+
+      - name: Get a crates.io token by trusted publishing
+        id: crates-auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
 
       # nsec-tree-rs — the derivation primitive, kept as a standalone library.
       - name: Publish nsec-tree-rs
@@ -95,7 +104,7 @@ jobs:
           echo "$out"
           if [ $code -ne 0 ] && ! echo "$out" | grep -q "already exists"; then exit $code; fi
         env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates-auth.outputs.token }}
 
   release:
     name: Create Release
