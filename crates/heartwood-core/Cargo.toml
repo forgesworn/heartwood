@@ -10,8 +10,8 @@ categories = ["cryptography", "authentication"]
 
 [dependencies]
 k256 = { version = "0.14", features = ["schnorr", "arithmetic"] }
-hmac = "0.12"
-sha2 = "0.10"
+hmac = "0.13"
+sha2 = "0.11"
 zeroize = { version = "1", features = ["derive"] }
 bip32 = { version = "0.6", features = ["alloc"] }
 bip39 = "2"
@@ -21,7 +21,7 @@ hex = "0.4"
 thiserror = "2"
 aes-gcm = { version = "0.10", features = ["zeroize"] }
 aes = { version = "0.8", features = ["zeroize"] }
-hkdf = "0.12"
+hkdf = "0.13"
 base64 = "0.23"
 
 [dev-dependencies]
