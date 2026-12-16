@@ -22,7 +22,7 @@ serialport = { version = "4", default-features = false } # no libudev: sysfs enu
 # Shared binary serial frame codec (the same crate the Pi web binary uses).
 heartwood-frame = { path = "../heartwood-frame" }
 # npub (bech32) decoding for the master public key discovered over serial.
-bech32 = "0.11"
+bech32 = "0.12"
 anyhow = "1"
 tracing = "0.1"
 tracing-subscriber = "0.3"
